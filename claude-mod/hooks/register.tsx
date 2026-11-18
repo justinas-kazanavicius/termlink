@@ -86,14 +86,6 @@ async function schemeOf($: EngineInterface): Promise<Scheme> {
   return (SCHEMES as readonly string[]).includes(wanted) ? (wanted as Scheme) : 'vscode'
 }
 
-// What the model is told, so it writes paths this mod can link.
-const RULE = `# File references
-
-File paths in your replies that exist on disk are turned into links that open in the person's editor, \
-\`path:42\` and \`path:42:7\` at that line. Write the path as it is on disk. A path relative to the working \
-directory is fine; for a file outside it, write the absolute path or \`~/...\`. Paths in fenced code blocks \
-and in commands in backticks are not linked.`
-
 const FULLSCREEN_LINE = '"tui": "fullscreen"'
 const HINT =
   `termlink: a single click opens files at the line only in fullscreen mode. Run /termlink-fullscreen, ` +
@@ -193,12 +185,6 @@ export const register: Register = on => {
         </Box>
       </Box>
     )
-  })
-
-  on('prompt.compose', async ($, e, next) => {
-    const composed = await next(e)
-    if (!e.surfaces.includes('terminal')) return composed
-    return { sections: [...composed.sections, { id: 'termlink:file-links', text: RULE, scope: 'session' as const }] }
   })
 
   // A hook that throws is skipped, so a failed lookup never holds up the call.

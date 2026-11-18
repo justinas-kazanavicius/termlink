@@ -29,8 +29,18 @@ Every path in Claude's replies that exists on disk becomes a link:
   opens the file with your system's default app, at the top: a link inside a
   reply can only be a `file://` URL, which carries no line.
 
-The mod also tells Claude how to write paths so they link: as they are on
-disk, absolute for files outside the working directory.
+To have Claude write paths so they link (as they are on disk, absolute for
+files outside the working directory), add the rule that comes with the mod:
+
+```sh
+mkdir -p ~/.claude/rules
+curl -fsSL https://raw.githubusercontent.com/justinas-kazanavicius/termlink/main/claude/termlink-mod.md \
+  -o ~/.claude/rules/termlink-mod.md
+```
+
+It is a rules file rather than part of the mod because on a Team or
+Enterprise plan Claude Code's built-in security plugin runs ahead of every
+installed plugin and keeps them out of the prompt.
 
 ### Requirements
 
@@ -49,7 +59,7 @@ disk, absolute for files outside the working directory.
 | Piece | Installed by `/plugin install`? |
 |---|---|
 | Links in Claude's replies, plain click at the line | Yes |
-| Instructions to Claude on writing paths | Yes |
+| Instructions to Claude on writing paths | No; the rule above |
 | `/termlink-roots`, `/termlink-fullscreen` | Yes |
 | Editor choice (`TERMLINK_SCHEME`) | No; VS Code unless set |
 | Default apps for cmd+shift+click (Step 1 below) | No |

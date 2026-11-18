@@ -204,15 +204,6 @@ test('a click falls back to xdg-open where open cannot start', async ($, on) => 
   await ui.unmount()
 })
 
-test('the system prompt gets the file-links section on the terminal only', async ($, on) => {
-  on('prompt.compose', () => ({ sections: [{ id: 'intro', text: 'hi', scope: 'shared' }] }))
-  const base = { model: 'm', promptModel: 'm', tools: [], outputStyle: null, traits: [] }
-  const terminal = await $.prompt.compose({ ...base, surfaces: ['terminal'] })
-  expect(terminal.sections.map(section => section.id)).toEqual(['intro', 'termlink:file-links'])
-  const headless = await $.prompt.compose({ ...base, surfaces: [] })
-  expect(headless.sections.map(section => section.id)).toEqual(['intro'])
-})
-
 const FULLSCREEN_COMMAND = {
   command: 'termlink-fullscreen',
   args: '',
