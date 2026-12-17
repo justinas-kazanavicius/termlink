@@ -50,6 +50,10 @@ installed plugin and keeps them out of the prompt.
   `~/.claude/settings.json`). Run `/termlink-fullscreen` to turn it on; the
   mod also says so once, the first time it links a path outside fullscreen.
   Without it, cmd+click still opens the file, without the line.
+- A terminal Claude Code knows can show links. In one it does not recognise,
+  such as [herdr](https://herdr.dev), paths come out as `path (file:///...)`
+  and a click does nothing. Add `"FORCE_HYPERLINK": "1"` to the `env` block in
+  `~/.claude/settings.json` and restart Claude Code.
 - VS Code by default. Set `TERMLINK_SCHEME` to `cursor`, `vscode-insiders`
   or `file` (your default app, no line) before starting Claude Code.
 - macOS opens links with `open`, Linux with `xdg-open`.
